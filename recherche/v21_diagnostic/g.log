@@ -1,0 +1,37 @@
+0.0003 v08 luma +0.00% (MSE +0.00, 0o) | chr1 -0.02% (MSE -0.01, 14o) HF seules -0.02% (MSE -0.01, 14o) | chr2 -0.08% (MSE -0.02, 37o) HF seules -0.08% (MSE -0.02, 37o)
+0.0003 v09 luma +0.00% (MSE +0.00, 0o) | chr1 +0.00% (MSE +0.00, 0o) HF seules +0.00% (MSE +0.00, 0o) | chr2 -0.03% (MSE -0.02, 43o) HF seules -0.03% (MSE -0.03, 65o)
+0.0003 v10 luma +0.00% (MSE +0.00, 0o) | chr1 +0.00% (MSE +0.00, 0o) HF seules +0.00% (MSE +0.00, 0o) | chr2 +0.00% (MSE +0.00, 0o) HF seules +0.00% (MSE +0.00, 0o)
+0.0003 v11 luma -0.00% (MSE -0.00, 6o) | chr1 +0.00% (MSE +0.00, 0o) HF seules +0.00% (MSE +0.00, 0o) | chr2 -0.00% (MSE -0.00, 5o) HF seules -0.00% (MSE -0.00, 5o)
+0.0003 v12 luma +0.00% (MSE +0.00, 0o) | chr1 -1.60% (MSE -1.30, 1474o) HF seules -1.65% (MSE -1.26, 1333o) | chr2 -0.70% (MSE -0.75, 1109o) HF seules -0.76% (MSE -1.01, 1718o)
+0.0003 v13 luma -0.00% (MSE -0.01, 12o) | chr1 +0.00% (MSE +0.00, 0o) HF seules +0.00% (MSE +0.00, 0o) | chr2 +0.00% (MSE +0.00, 0o) HF seules +0.00% (MSE +0.00, 0o)
+0.001 v08 luma +0.00% (MSE +0.00, 0o) | chr1 +0.00% (MSE +0.00, 0o) HF seules +0.00% (MSE +0.00, 0o) | chr2 +0.00% (MSE +0.00, 0o) HF seules +0.00% (MSE +0.00, 0o)
+0.001 v09 luma +0.00% (MSE +0.00, 0o) | chr1 +0.00% (MSE +0.00, 0o) HF seules +0.00% (MSE +0.00, 0o) | chr2 +0.00% (MSE +0.00, 0o) HF seules +0.00% (MSE +0.00, 0o)
+0.001 v10 luma +0.00% (MSE +0.00, 0o) | chr1 +0.00% (MSE +0.00, 0o) HF seules +0.00% (MSE +0.00, 0o) | chr2 +0.00% (MSE +0.00, 0o) HF seules +0.00% (MSE +0.00, 0o)
+0.001 v11 luma -0.01% (MSE -0.04, 28o) | chr1 +0.00% (MSE +0.00, 0o) HF seules +0.00% (MSE +0.00, 0o) | chr2 +0.00% (MSE +0.00, 0o) HF seules +0.00% (MSE +0.00, 0o)
+0.001 v12 luma +0.00% (MSE +0.00, 0o) | chr1 -0.31% (MSE -0.55, 215o) HF seules -0.32% (MSE -0.54, 205o) | chr2 -0.07% (MSE -0.28, 164o) HF seules -0.07% (MSE -0.35, 221o)
+0.001 v13 luma +0.00% (MSE +0.00, 0o) | chr1 +0.00% (MSE +0.00, 0o) HF seules +0.00% (MSE +0.00, 0o) | chr2 +0.00% (MSE +0.00, 0o) HF seules +0.00% (MSE +0.00, 0o)
+0.003 v08 luma +0.00% (MSE +0.00, 0o) | chr1 +0.00% (MSE +0.00, 0o) HF seules +0.00% (MSE +0.00, 0o) | chr2 +0.00% (MSE +0.00, 0o) HF seules +0.00% (MSE +0.00, 0o)
+0.003 v09 luma +0.00% (MSE +0.00, 0o) | chr1 +0.00% (MSE +0.00, 0o) HF seules +0.00% (MSE +0.00, 0o) | chr2 +0.00% (MSE +0.00, 0o) HF seules +0.00% (MSE +0.00, 0o)
+0.003 v10 luma +0.00% (MSE +0.00, 0o) | chr1 +0.00% (MSE +0.00, 0o) HF seules +0.00% (MSE +0.00, 0o) | chr2 +0.00% (MSE +0.00, 0o) HF seules +0.00% (MSE +0.00, 0o)
+0.003 v11 luma -0.09% (MSE -0.15, 28o) | chr1 +0.00% (MSE +0.00, 0o) HF seules +0.00% (MSE +0.00, 0o) | chr2 +0.00% (MSE +0.00, 0o) HF seules +0.00% (MSE +0.00, 0o)
+0.003 v12 luma +0.00% (MSE +0.00, 0o) | chr1 -0.02% (MSE -0.13, 28o) HF seules -0.02% (MSE -0.13, 28o) | chr2 -0.00% (MSE -0.03, 7o) HF seules -0.00% (MSE -0.03, 7o)
+0.003 v13 luma +0.00% (MSE +0.00, 0o) | chr1 +0.00% (MSE +0.00, 0o) HF seules +0.00% (MSE +0.00, 0o) | chr2 +0.00% (MSE +0.00, 0o) HF seules +0.00% (MSE +0.00, 0o)
+0.01 v08 luma +0.00% (MSE +0.00, 0o) | chr1 +0.00% (MSE +0.00, 0o) HF seules +0.00% (MSE +0.00, 0o) | chr2 +0.00% (MSE +0.00, 0o) HF seules +0.00% (MSE +0.00, 0o)
+0.01 v09 luma +0.00% (MSE +0.00, 0o) | chr1 +0.00% (MSE +0.00, 0o) HF seules +0.00% (MSE +0.00, 0o) | chr2 +0.00% (MSE +0.00, 0o) HF seules +0.00% (MSE +0.00, 0o)
+0.01 v10 luma +0.00% (MSE +0.00, 0o) | chr1 +0.00% (MSE +0.00, 0o) HF seules +0.00% (MSE +0.00, 0o) | chr2 +0.00% (MSE +0.00, 0o) HF seules +0.00% (MSE +0.00, 0o)
+0.01 v11 luma +0.00% (MSE +0.00, 0o) | chr1 +0.00% (MSE +0.00, 0o) HF seules +0.00% (MSE +0.00, 0o) | chr2 +0.00% (MSE +0.00, 0o) HF seules +0.00% (MSE +0.00, 0o)
+0.01 v12 luma -0.01% (MSE -0.84, 65o) | chr1 +0.00% (MSE +0.00, 0o) HF seules +0.00% (MSE +0.00, 0o) | chr2 +0.00% (MSE +0.00, 0o) HF seules +0.00% (MSE +0.00, 0o)
+0.01 v13 luma +0.00% (MSE +0.00, 0o) | chr1 +0.00% (MSE +0.00, 0o) HF seules +0.00% (MSE +0.00, 0o) | chr2 +0.00% (MSE +0.00, 0o) HF seules +0.00% (MSE +0.00, 0o)
+CONTROLE : residu du fichier v2 au lambda superieur, code au lambda vise. La v2 paie (octets fins - octets grossiers).
+v08 0.001 -> 0.0003 couche DCT : MSE -1.6 pour 3163 o ; v2 : MSE -5.7 pour 9800 o ; dJ couche / dJ v2 = 0.22
+v09 0.001 -> 0.0003 couche DCT : MSE -11.7 pour 19662 o ; v2 : MSE -17.6 pour 24713 o ; dJ couche / dJ v2 = 0.50
+v10 0.001 -> 0.0003 couche DCT : MSE -4.8 pour 9605 o ; v2 : MSE -6.5 pour 9918 o ; dJ couche / dJ v2 = 0.38
+v11 0.001 -> 0.0003 couche DCT : MSE -12.2 pour 19648 o ; v2 : MSE -17.7 pour 23508 o ; dJ couche / dJ v2 = 0.53
+v12 0.001 -> 0.0003 couche DCT : MSE -29.2 pour 44040 o ; v2 : MSE -36.2 pour 49854 o ; dJ couche / dJ v2 = 0.72
+v13 0.001 -> 0.0003 couche DCT : MSE -16.2 pour 24166 o ; v2 : MSE -20.1 pour 25618 o ; dJ couche / dJ v2 = 0.67
+v08 0.003 -> 0.001 couche DCT : MSE -1.0 pour 636 o ; v2 : MSE -9.1 pour 4675 o ; dJ couche / dJ v2 = 0.06
+v09 0.003 -> 0.001 couche DCT : MSE -16.4 pour 10232 o ; v2 : MSE -26.5 pour 12258 o ; dJ couche / dJ v2 = 0.28
+v10 0.003 -> 0.001 couche DCT : MSE -3.5 pour 2233 o ; v2 : MSE -11.0 pour 5238 o ; dJ couche / dJ v2 = 0.14
+v11 0.003 -> 0.001 couche DCT : MSE -19.1 pour 10731 o ; v2 : MSE -29.3 pour 12616 o ; dJ couche / dJ v2 = 0.39
+v12 0.003 -> 0.001 couche DCT : MSE -46.4 pour 25464 o ; v2 : MSE -63.4 pour 27771 o ; dJ couche / dJ v2 = 0.48
+v13 0.003 -> 0.001 couche DCT : MSE -32.6 pour 16204 o ; v2 : MSE -41.1 pour 17096 o ; dJ couche / dJ v2 = 0.60

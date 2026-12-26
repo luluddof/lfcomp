@@ -1,0 +1,8 @@
+kodim03 lam 0.001 prior 2 14317 octets 0.2913 bpp 35.92 dB codage 57s decodage 6.5s (processus complet)
+kodim03 lam 0.01 prior 2 3486 octets 0.0709 bpp 29.94 dB codage 52s decodage 5.6s (processus complet)
+kodim23 lam 0.001 prior 1 13487 octets 0.2744 bpp 36.47 dB codage 53s decodage 6.1s (processus complet)
+kodim23 lam 0.01 prior 1 4235 octets 0.0862 bpp 30.88 dB codage 53s decodage 5.6s (processus complet)
+kodim03 lam 0.001 prior 0 15023 octets 0.3056 bpp 36.07 dB codage 59s decodage 5.8s (processus complet)
+kodim03 lam 0.01 prior 0 4783 octets 0.0973 bpp 30.27 dB codage 54s decodage 6.1s (processus complet)
+kodim23 lam 0.001 prior 0 14379 octets 0.2925 bpp 36.57 dB codage 54s decodage 6.9s (processus complet)
+kodim23 lam 0.01 prior 0 5531 octets 0.1125 bpp 31.23 dB codage 55s decodage 6.8s (processus complet)

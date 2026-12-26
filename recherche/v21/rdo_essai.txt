@@ -1,0 +1,44 @@
+# RDO des symboles, essaye puis retire de lfcomp/codec.py (gain nul)
+    def rdo(self, rounds):
+        """Essaie de deplacer chaque symbole de 1 vers sa valeur prevue. Le gain est estime par
+        niveau et par sous-grille (voisins lointains), puis verifie avec le vrai cout."""
+        cost = self.lam / self.npx
+        self.rdo_log = [0, 0]
+        with torch.no_grad():
+            J0 = self.loss(self.y)[0].item()
+        first = J0
+        for r in range(rounds):
+            for k in range(self.cfg.levels - 1, -1, -1):
+                S = (4, 4, 4, 2, 2, 1, 1)[k]
+                order = torch.randperm(S * S).tolist()
+                for u in order[:max(1, S * S // 4)]:    # un quart des sous-grilles par tour
+                    ys = [y.clone().requires_grad_(i == k) for i, y in enumerate(self.y)]
+                    with torch.autocast(self.dev, torch.bfloat16):
+                        mus, lss = M.entropy_params(self.th, self.cfg, ys, self.l)
+                        im = M.synth(self.th, self.cfg, ys, mus, lss, self.l)
+                        mu, ls = mus[k].detach(), lss[k].detach()
+                        # le terme propre du symbole est compte exactement plus bas
+                        bits = sum(M.laplace_bits(self.y[i], m, s).sum() for i, (m, s) in enumerate(zip(mus, lss)))
+                    J = (im.float() - self.x).square().mean() + cost * bits
+                    g = torch.autograd.grad(J, ys[k])[0]
+                    with torch.no_grad():
+                        y = self.y[k]
+                        d = torch.sign(mu - y) * ((mu - y).abs() > 0.5)
+                        own = M.laplace_bits(y + d, mu, ls) - M.laplace_bits(y, mu, ls)
+                        dJ = g * d + cost * (own + self.hp["rc"] * 8.66)
+                        m = torch.zeros_like(y, dtype=torch.bool)
+                        m[..., u // S::S, u % S::S] = True
+                        m &= (dJ < -self.hp["rm"] * cost) & (d != 0)
+                        n = int(m.sum())
+                        if not n:
+                            continue
+                        old, self.y[k] = y, torch.where(m, y + d, y)
+                        J1 = self.loss(self.y)[0].item()
+                        self.rdo_log[0] += n
+                        if J1 < J0:
+                            J0 = J1
+                            self.rdo_log[1] += n
+                        else:
+                            self.y[k] = old
+        self.rdo_gain = math.log(J0 / first)
+

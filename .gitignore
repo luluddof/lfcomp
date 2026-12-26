@@ -1,0 +1,15 @@
+.venv/
+.claude/
+.pytest_cache/
+__pycache__/
+*.pyc
+*.nbi
+*.nbc
+# Photos (droits des auteurs) et points de reprise de l'apprentissage
+/data/
+cache/
+*.ck
+*.ck2
+*.lf21
+recherche/v21_diagnostic/*.png
+bench/results/lfc/

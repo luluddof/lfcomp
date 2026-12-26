@@ -1,0 +1,88 @@
+kodim19 : ideal 26848.8 o, reel 43811 o, ancien 27068.3 o ; decodage exact : True ; code 1.5 s, decode 1.4 s
+entrees identiques avant la coupure, coupure comprise : True | differentes apres : True
+mu predits identiques avant la coupure : True
+kodim03 : ideal 16587.0 o, reel 28075 o, ancien 16760.9 o ; decodage exact : True ; code 1.0 s, decode 1.2 s
+entrees identiques avant la coupure, coupure comprise : True | differentes apres : True
+mu predits identiques avant la coupure : True
+kodim08 : ideal 51112.0 o, reel 79746 o, ancien 51455.0 o ; decodage exact : True ; code 1.3 s, decode 1.1 s
+entrees identiques avant la coupure, coupure comprise : True | differentes apres : True
+mu predits identiques avant la coupure : True
+kodim19 : pas d'origine {'arm.W1': 6, 'arm.b1': 6, 'arm.W2': 6, 'arm.b2': 4, 'arm.W3': 9, 'arm.b3': 8}
+  W1,W2 : +0 bit : ARM 1269 o ; total ARM+latents sans melange +0.00 %, avec melange -0.75 %
+  W1,W2 : -1 bit : ARM 1105 o ; total ARM+latents sans melange +1.30 %, avec melange +0.11 %
+  W1,W2 : -2 bit : ARM 939 o ; total ARM+latents sans melange +1.51 %, avec melange +0.19 %
+kodim03 : pas d'origine {'arm.W1': 6, 'arm.b1': 4, 'arm.W2': 5, 'arm.b2': 4, 'arm.W3': 7, 'arm.b3': 7}
+  W1,W2 : +0 bit : ARM 1222 o ; total ARM+latents sans melange +0.00 %, avec melange -0.92 %
+  W1,W2 : -1 bit : ARM 1057 o ; total ARM+latents sans melange +2.09 %, avec melange +0.29 %
+  W1,W2 : -2 bit : ARM 892 o ; total ARM+latents sans melange +3.96 %, avec melange +1.91 %
+== kodim03 : 18910 o, latents 16761 (88.6 %), reseaux+entete 2149 (11.4 %), amax 160
+grille   symboles   octets  %fichier  %zeros  bit/symb  b median
+ n0c0    393216     5462     28.9    89.0    0.111    0.032
+ n1c0     98304     3608     19.1    68.7    0.294    0.068
+ n1c1     98304      328      1.7    87.8    0.027    0.034
+ n1c2     98304      370      2.0    83.6    0.030    0.046
+ n2c0     24576     1342      7.1    53.5    0.437    0.129
+ n2c1     24576      387      2.0    76.9    0.126    0.063
+ n2c2     24576      383      2.0    47.2    0.125    0.066
+ n3c0      6144     1259      6.7    16.2    1.640    0.483
+ n3c1      6144      543      2.9    29.5    0.707    0.158
+ n3c2      6144      419      2.2    18.2    0.545    0.119
+ n4c0      1536      556      2.9    18.9    2.895    1.246
+ n4c1      1536      347      1.8    17.8    1.806    0.426
+ n4c2      1536      584      3.1     8.1    3.042    1.279
+ n5c0       384      281      1.5     1.8    5.863   10.694
+ n5c1       384      301      1.6     2.1    6.275   13.763
+ n5c2       384      308      1.6     2.9    6.413   16.444
+ n6c0        96       96      0.5     2.1    7.977   49.295
+ n6c1        96       94      0.5     1.0    7.862   40.195
+ n6c2        96       93      0.5     0.0    7.752   37.797
+ zeros : 80.6 % des symboles, 21.0 % des octets
+== kodim08 : 53578 o, latents 51455 (96.0 %), reseaux+entete 2123 (4.0 %), amax 128
+grille   symboles   octets  %fichier  %zeros  bit/symb  b median
+ n0c0    393216    30250     56.5    63.7    0.615    0.146
+ n1c0     98304     7624     14.2    41.7    0.620    0.172
+ n1c1     98304     1781      3.3    58.9    0.145    0.084
+ n1c2     98304     1226      2.3    60.1    0.100    0.078
+ n2c0     24576     3164      5.9    27.7    1.030    0.269
+ n2c1     24576     1022      1.9    55.4    0.333    0.112
+ n2c2     24576      656      1.2    49.0    0.214    0.097
+ n3c0      6144     1895      3.5    14.7    2.468    0.928
+ n3c1      6144     1167      2.2    18.0    1.519    0.440
+ n3c2      6144      150      0.3    64.7    0.195    0.090
+ n4c0      1536      629      1.2    12.7    3.278    1.666
+ n4c1      1536      486      0.9    18.9    2.530    0.979
+ n4c2      1536      289      0.5    28.5    1.503    0.417
+ n5c0       384      301      0.6     3.4    6.272   13.998
+ n5c1       384      260      0.5     5.5    5.422    7.256
+ n5c2       384      305      0.6     2.9    6.347   13.981
+ n6c0        96       88      0.2     0.0    7.310   28.961
+ n6c1        96       83      0.2     2.1    6.939   21.522
+ n6c2        96       79      0.1     0.0    6.568   16.806
+ zeros : 57.0 % des symboles, 24.2 % des octets
+kodim08 par grille : GGD -0.05 %, 2 Laplace -0.07 % | par grille x echelle : GGD -0.25 %, 2 Laplace -0.20 %
+   (forme, facteur) par grille : {'n0c0': (1.0, 1.0), 'n1c0': (1.0, 1.0), 'n1c1': (1.0, 1.0), 'n1c2': (1.0, 1.0), 'n2c0': (0.8, 1.0), 'n2c1': (0.7, 0.9), 'n2c2': (1.0, 1.0), 'n3c0': (0.9, 1.0), 'n3c1': (0.7, 1.0), 'n3c2': (1.15, 1.0), 'n4c0': (0.7, 1.0), 'n4c1': (0.9, 1.0), 'n4c2': (0.8, 1.0), 'n5c0': (1.15, 1.0), 'n5c1': (0.9, 1.0), 'n5c2': (1.0, 1.0), 'n6c0': (1.0, 1.0), 'n6c1': (1.0, 1.0), 'n6c2': (0.6, 1.0)}
+test kodim03, depart appris sur ['19', '08']
+melange+SSE, depart neutre      -0.92 %
+melange+SSE, depart appris      -1.05 %
+reseau en ligne, depart neutre  -0.63 %
+reseau livre, SANS adaptation   +2.63 %
+reseau livre + adaptation       -0.14 %
+reseau livre+adapt+melange, SSE  -0.68 %
+reseau livre+adapt+melange sans SSE  -0.57 %
+test kodim08, depart appris sur ['19', '03']
+melange+SSE, depart neutre      -0.64 %
+melange+SSE, depart appris      -0.73 %
+reseau en ligne, depart neutre  -0.77 %
+reseau livre, SANS adaptation   +4.79 %
+reseau livre + adaptation       -0.37 %
+reseau livre+adapt+melange, SSE  -0.80 %
+reseau livre+adapt+melange sans SSE  -0.79 %
+test kodim19, depart appris sur ['03', '08']
+melange+SSE, depart neutre      -0.75 %
+melange+SSE, depart appris      -0.91 %
+reseau en ligne, depart neutre  -0.44 %
+reseau livre, SANS adaptation   +2.36 %
+reseau livre + adaptation       -0.25 %
+reseau livre+adapt+melange, SSE  -0.69 %
+reseau livre+adapt+melange sans SSE  -0.61 %
+FIN

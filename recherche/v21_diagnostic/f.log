@@ -1,0 +1,52 @@
+0.0003 v08 -0.001dB 12o net +0.09% | -0.001dB 25o net +0.13% | -0.007dB 44o net +0.39% | +0.006dB 84o net +0.26% | +0.013dB 171o net +0.50% | +0.011dB 134o net +0.36% | +0.006dB 64o net +0.15%
+0.0003 v09 +0.000dB 10o net +0.02% | -0.002dB 21o net +0.07% | +0.000dB 34o net +0.06% | +0.012dB 82o net -0.07% | +0.020dB 168o net -0.04% | +0.017dB 119o net -0.08% | +0.012dB 54o net -0.12%
+0.0003 v10 -0.001dB 11o net +0.09% | -0.002dB 27o net +0.17% | +0.004dB 47o net +0.12% | +0.012dB 91o net +0.13% | +0.015dB 180o net +0.49% | +0.012dB 137o net +0.36% | +0.003dB 59o net +0.20%
+0.0003 v11 -0.000dB 9o net +0.02% | -0.001dB 17o net +0.06% | -0.003dB 30o net +0.11% | -0.002dB 78o net +0.20% | +0.002dB 157o net +0.29% | +0.001dB 117o net +0.22% | +0.001dB 56o net +0.10%
+0.0003 v12 +0.001dB 9o net -0.01% | +0.005dB 19o net -0.06% | +0.004dB 32o net -0.04% | +0.012dB 89o net -0.11% | +0.018dB 173o net -0.13% | +0.003dB 84o net +0.02% | +0.004dB 42o net -0.03%
+0.0003 v13 -0.000dB 9o net +0.01% | +0.000dB 16o net +0.03% | -0.002dB 28o net +0.07% | -0.003dB 86o net +0.17% | +0.007dB 169o net +0.17% | +0.004dB 112o net +0.12% | +0.003dB 52o net +0.05%
+0.001 v08 +0.002dB 12o net +0.06% | +0.003dB 30o net +0.20% | +0.007dB 54o net +0.30% | +0.018dB 90o net +0.38% | +0.031dB 185o net +0.91% | +0.019dB 143o net +0.83% | +0.011dB 67o net +0.35%
+0.001 v09 +0.001dB 10o net +0.03% | +0.002dB 24o net +0.05% | +0.003dB 43o net +0.12% | +0.014dB 86o net +0.05% | +0.021dB 176o net +0.25% | +0.021dB 135o net +0.08% | +0.012dB 58o net -0.02%
+0.001 v10 +0.001dB 13o net +0.10% | +0.012dB 32o net -0.01% | +0.025dB 56o net -0.13% | +0.031dB 96o net +0.06% | +0.035dB 190o net +0.84% | +0.038dB 150o net +0.39% | +0.008dB 64o net +0.38%
+0.001 v11 -0.000dB 13o net +0.06% | +0.000dB 25o net +0.10% | +0.002dB 42o net +0.13% | +0.006dB 85o net +0.22% | +0.008dB 173o net +0.54% | +0.010dB 133o net +0.34% | +0.005dB 62o net +0.15%
+0.001 v12 -0.000dB 10o net +0.02% | +0.002dB 20o net +0.00% | +0.001dB 39o net +0.05% | +0.009dB 92o net -0.02% | +0.013dB 181o net +0.05% | +0.008dB 102o net +0.02% | +0.003dB 48o net +0.03%
+0.001 v13 +0.001dB 11o net +0.02% | +0.001dB 24o net +0.04% | +0.002dB 44o net +0.08% | +0.009dB 92o net +0.10% | +0.016dB 179o net +0.22% | +0.005dB 127o net +0.25% | +0.003dB 60o net +0.12%
+0.003 v08 +0.004dB 14o net +0.13% | +0.008dB 34o net +0.32% | +0.020dB 57o net +0.40% | +0.037dB 96o net +0.59% | +0.052dB 193o net +1.70% | +0.028dB 151o net +1.64% | +0.015dB 68o net +0.67%
+0.003 v09 -0.000dB 12o net +0.10% | +0.002dB 29o net +0.20% | +0.003dB 50o net +0.32% | +0.015dB 93o net +0.34% | +0.021dB 191o net +0.98% | +0.020dB 148o net +0.66% | +0.011dB 64o net +0.22%
+0.003 v10 +0.027dB 16o net -0.56% | +0.044dB 37o net -0.71% | +0.064dB 69o net -0.74% | +0.067dB 96o net -0.35% | +0.074dB 194o net +1.18% | +0.062dB 158o net +0.92% | +0.031dB 68o net +0.25%
+0.003 v11 +0.003dB 14o net +0.03% | +0.007dB 30o net +0.05% | +0.009dB 52o net +0.16% | +0.017dB 94o net +0.26% | +0.022dB 188o net +0.88% | +0.020dB 152o net +0.63% | +0.014dB 69o net +0.17%
+0.003 v12 +0.000dB 11o net +0.02% | +0.003dB 23o net +0.01% | +0.003dB 45o net +0.06% | +0.009dB 92o net +0.05% | +0.014dB 184o net +0.20% | +0.011dB 120o net +0.10% | +0.004dB 56o net +0.06%
+0.003 v13 +0.002dB 12o net +0.02% | +0.005dB 29o net +0.03% | +0.009dB 51o net +0.05% | +0.013dB 96o net +0.15% | +0.018dB 191o net +0.48% | +0.011dB 137o net +0.39% | +0.007dB 63o net +0.15%
+0.01 v08 +0.005dB 15o net +0.30% | +0.025dB 38o net +0.45% | +0.037dB 66o net +0.96% | +0.072dB 102o net +1.17% | +0.092dB 210o net +3.61% | +0.046dB 156o net +3.24% | +0.020dB 71o net +1.52%
+0.01 v09 +0.005dB 14o net +0.11% | +0.013dB 34o net +0.23% | +0.018dB 60o net +0.58% | +0.026dB 101o net +1.10% | +0.036dB 202o net +2.74% | +0.027dB 158o net +2.19% | +0.015dB 70o net +0.87%
+0.01 v10 +0.010dB 15o net +0.28% | +0.021dB 38o net +0.85% | +0.031dB 70o net +1.85% | +0.045dB 100o net +2.56% | +0.055dB 206o net +6.58% | +0.042dB 158o net +5.08% | +0.026dB 71o net +2.03%
+0.01 v11 +0.001dB 15o net +0.26% | +0.003dB 37o net +0.63% | +0.005dB 64o net +1.11% | +0.017dB 102o net +1.47% | +0.023dB 205o net +3.30% | +0.015dB 161o net +2.67% | +0.009dB 72o net +1.10%
+0.01 v12 +0.003dB 13o net +0.01% | +0.004dB 28o net +0.09% | +0.006dB 56o net +0.21% | +0.015dB 96o net +0.23% | +0.022dB 199o net +0.72% | +0.014dB 144o net +0.58% | +0.010dB 68o net +0.19%
+0.01 v13 +0.006dB 15o net +0.02% | +0.012dB 38o net +0.12% | +0.014dB 61o net +0.34% | +0.023dB 100o net +0.57% | +0.028dB 205o net +1.67% | +0.019dB 157o net +1.33% | +0.011dB 69o net +0.50%
+0.0003 3x3 sym moyenne : -0.000 dB, brut +0.01 %, net +0.04 %
+0.0003 5x5 sym moyenne : -0.000 dB, brut +0.01 %, net +0.07 %
+0.0003 7x7 sym moyenne : -0.001 dB, brut +0.01 %, net +0.12 %
+0.0003 5x5 sym croise moyenne : +0.006 dB, brut -0.13 %, net +0.09 %
+0.0003 5x5 plein croise moyenne : +0.012 dB, brut -0.24 %, net +0.21 %
+0.0003 5x5 sym 4 classes moyenne : +0.008 dB, brut -0.17 %, net +0.17 %
+0.0003 3x3 sym 4 classes moyenne : +0.005 dB, brut -0.10 %, net +0.06 %
+0.001 3x3 sym moyenne : +0.001 dB, brut -0.01 %, net +0.05 %
+0.001 5x5 sym moyenne : +0.003 dB, brut -0.08 %, net +0.06 %
+0.001 7x7 sym moyenne : +0.007 dB, brut -0.16 %, net +0.09 %
+0.001 5x5 sym croise moyenne : +0.015 dB, brut -0.33 %, net +0.13 %
+0.001 5x5 plein croise moyenne : +0.021 dB, brut -0.46 %, net +0.47 %
+0.001 5x5 sym 4 classes moyenne : +0.017 dB, brut -0.39 %, net +0.32 %
+0.001 3x3 sym 4 classes moyenne : +0.007 dB, brut -0.15 %, net +0.17 %
+0.003 3x3 sym moyenne : +0.006 dB, brut -0.18 %, net -0.04 %
+0.003 5x5 sym moyenne : +0.011 dB, brut -0.33 %, net -0.02 %
+0.003 7x7 sym moyenne : +0.018 dB, brut -0.51 %, net +0.04 %
+0.003 5x5 sym croise moyenne : +0.026 dB, brut -0.73 %, net +0.17 %
+0.003 5x5 plein croise moyenne : +0.034 dB, brut -0.91 %, net +0.91 %
+0.003 5x5 sym 4 classes moyenne : +0.025 dB, brut -0.70 %, net +0.72 %
+0.003 3x3 sym 4 classes moyenne : +0.014 dB, brut -0.38 %, net +0.25 %
+0.01 3x3 sym moyenne : +0.005 dB, brut -0.15 %, net +0.16 %
+0.01 5x5 sym moyenne : +0.013 dB, brut -0.38 %, net +0.40 %
+0.01 7x7 sym moyenne : +0.018 dB, brut -0.54 %, net +0.84 %
+0.01 5x5 sym croise moyenne : +0.033 dB, brut -0.94 %, net +1.18 %
+0.01 5x5 plein croise moyenne : +0.042 dB, brut -1.21 %, net +3.10 %
+0.01 5x5 sym 4 classes moyenne : +0.027 dB, brut -0.81 %, net +2.52 %
+0.01 3x3 sym 4 classes moyenne : +0.015 dB, brut -0.46 %, net +1.04 %
