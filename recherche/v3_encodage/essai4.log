@@ -1,0 +1,6 @@
+t00 0 groupes 16 octets 18374 18374 identiques True | origine 6.30 s (quantize 4.87) | rapide 2.05 s {'quantize': 1.23, 'contexte': 0.13, 'melange': 0.5, 'lois': 0.64, 'rans': 0.02} 75C max 87
+t00 13 groupes 0 octets 6476 6476 identiques True | origine 1.83 s (quantize 0.00) | rapide 1.04 s {'quantize': 0.0, 'contexte': 0.14, 'melange': 0.6, 'lois': 0.79, 'rans': 0.02} 74C max 87
+t03 0 groupes 13 octets 13610 13610 identiques True | origine 5.12 s (quantize 3.79) | rapide 1.67 s {'quantize': 0.92, 'contexte': 0.14, 'melange': 0.46, 'lois': 0.57, 'rans': 0.02} 75C max 87
+t03 13 groupes 0 octets 2872 2872 identiques True | origine 1.83 s (quantize 0.00) | rapide 1.12 s {'quantize': 0.0, 'contexte': 0.14, 'melange': 0.62, 'lois': 0.85, 'rans': 0.02} 74C max 87
+t05 0 groupes 9 octets 8424 8424 identiques True | origine 5.75 s (quantize 4.16) | rapide 2.46 s {'quantize': 1.37, 'contexte': 0.18, 'melange': 0.64, 'lois': 0.83, 'rans': 0.03} 75C max 88
+t05 13 groupes 0 octets 2452 2452 identiques True | origine 2.27 s (quantize 0.00) | rapide 1.13 s {'quantize': 0.0, 'contexte': 0.15, 'melange': 0.61, 'lois': 0.83, 'rans': 0.03} 75C max 88

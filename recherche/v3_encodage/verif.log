@@ -1,0 +1,21 @@
+bruit : correlation max entre pas 0.0055 (attendu ~0.01), moyenne -0.0003, ecart type 1.0008, max 5.21
+original refait pas 1 ecart latents moyen 1.47e-12 max 2.98e-08 | m rel 8.45e-09 | v rel 4.05e-09 | J 0.0056313 0.0056313
+original refait pas 2 ecart latents moyen 1.90e-07 max 6.42e-03 | m rel 8.22e-04 | v rel 8.42e-04 | J 0.0052211 0.0052211
+original refait pas 5 ecart latents moyen 8.34e-04 max 1.82e-01 | m rel 4.93e-02 | v rel 1.86e-02 | J 0.0053888 0.0053895
+original refait pas 20 ecart latents moyen 6.27e-03 max 3.14e-01 | m rel 4.69e-01 | v rel 3.31e-01 | J 0.0050379 0.0050411
+original refait pas 100 ecart latents moyen 3.45e-02 max 5.37e-01 | m rel 1.12e+00 | v rel 8.87e-01 | J 0.0043602 0.0043543
+graphe origine f32=False pas 1 ecart latents moyen 2.85e-05 max 1.00e-01 | m rel 3.39e-03 | v rel 4.12e-03 | J 0.0056313 0.0056313
+graphe origine f32=False pas 2 ecart latents moyen 3.84e-04 max 1.79e-01 | m rel 3.16e-02 | v rel 1.78e-02 | J 0.0052211 0.0052209
+graphe origine f32=False pas 5 ecart latents moyen 1.62e-03 max 2.74e-01 | m rel 1.05e-01 | v rel 7.06e-02 | J 0.0053888 0.0053875
+graphe origine f32=False pas 20 ecart latents moyen 8.57e-03 max 3.33e-01 | m rel 5.44e-01 | v rel 3.49e-01 | J 0.0050379 0.0050415
+graphe origine f32=False pas 100 ecart latents moyen 3.55e-02 max 5.49e-01 | m rel 1.14e+00 | v rel 9.51e-01 | J 0.0043602 0.0043659
+graphe rapide f32=False pas 1 ecart latents moyen 7.02e-04 max 1.00e-01 | m rel 2.63e-02 | v rel 3.66e-02 | J 0.0056313 0.0056317
+graphe rapide f32=False pas 2 ecart latents moyen 1.89e-03 max 1.99e-01 | m rel 1.05e-01 | v rel 1.03e-01 | J 0.0052211 0.0052200
+graphe rapide f32=False pas 5 ecart latents moyen 4.64e-03 max 3.60e-01 | m rel 2.35e-01 | v rel 2.04e-01 | J 0.0053888 0.0053878
+graphe rapide f32=False pas 20 ecart latents moyen 1.42e-02 max 3.84e-01 | m rel 6.96e-01 | v rel 4.68e-01 | J 0.0050379 0.0050379
+graphe rapide f32=False pas 100 ecart latents moyen 3.66e-02 max 5.21e-01 | m rel 1.13e+00 | v rel 9.18e-01 | J 0.0043602 0.0043637
+graphe rapide f32=True pas 1 ecart latents moyen 6.31e-04 max 1.00e-01 | m rel 2.10e-02 | v rel 1.71e-02 | J 0.0056313 0.0056325
+graphe rapide f32=True pas 2 ecart latents moyen 1.73e-03 max 1.99e-01 | m rel 8.25e-02 | v rel 5.25e-02 | J 0.0052211 0.0052220
+graphe rapide f32=True pas 5 ecart latents moyen 4.32e-03 max 3.52e-01 | m rel 2.19e-01 | v rel 1.76e-01 | J 0.0053888 0.0053855
+graphe rapide f32=True pas 20 ecart latents moyen 1.38e-02 max 3.98e-01 | m rel 6.82e-01 | v rel 4.75e-01 | J 0.0050379 0.0050414
+graphe rapide f32=True pas 100 ecart latents moyen 3.66e-02 max 5.73e-01 | m rel 1.13e+00 | v rel 9.02e-01 | J 0.0043602 0.0043587

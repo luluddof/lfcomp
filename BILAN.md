@@ -11,6 +11,9 @@ Le décodeur appelle cette fonction pour refaire l'image.
   l'avance est de 1,9 % et LFComp gagne sur 14 images sur 24. L'écart est petit : l'erreur type est de 1,2 point.
 - **En MS-SSIM, une mesure plus proche de l'œil, c'est une égalité** : -0,4 %, ou +2,1 % sans l'en-tête AVIF.
 - La v2.1 fait des fichiers 5,5 % plus petits que la v2 en PSNR (24 images sur 24), et 1,6 % en MS-SSIM (16 sur 24).
+- **AVIF est réglé ici pour le PSNR.** Contre AVIF réglé pour l'œil (`tune=iq`), sur 6 images seulement, LFComp est
+  8,7 % plus gros en MS-SSIM, mais 11,6 % plus petit en VMAF-neg et 11,9 % en XPSNR. Les mesures se contredisent :
+  on ne peut pas dire qui gagne pour l'œil. Mesures : `recherche/v3_pistes/`.
 - LFComp est beaucoup plus lent qu'AVIF. VVC n'est pas mesuré ici. Le son n'a pas de prototype.
 
 ## Taille de LFComp v2.1 à qualité égale (Kodak)
@@ -33,12 +36,19 @@ Un nombre négatif veut dire que LFComp est plus petit.
 | LFComp v1 | -22 % | -20 % | 24 / 24 |
 
 Contre AVIF 10 bits, l'écart va de -17 % (image 17) à +7,5 % (image 08).
-AVIF garde l'avantage sur les textures fines et allongées, comme le bois.
+LFComp est le plus faible sur les très petits fichiers, pour quelques images à textures denses. À 0,12 bit par pixel
+et sans l'en-tête AVIF, ses fichiers sont 2,5 % plus gros en moyenne, et 25 à 32 % plus gros sur les images 01 et 02.
 
 ## Conditions
 
 - 1000 itérations par fichier : environ 150 s sur une RTX 4060 portable, avec des pauses car la carte chauffait.
-- Décodage : environ 7 s, démarrage de Python compris. AVIF est beaucoup plus rapide.
+- **Encodeur rapide ajouté le 28/12/2026** (`lfcomp/rapide.py`) : 77 s pour la commande complète, contre 156 s avec l'ancien
+  (4 paires alternées sur 2 photos CLIC, PC chargé, pauses non comptées). La qualité est la même au hasard du réglage près.
+  Les résultats Kodak ci-dessus viennent de l'ancien encodeur : ils n'ont pas été refaits.
+- Décodage pendant la mesure Kodak : environ 7 s, démarrage de Python compris, sur un PC chaud.
+- **Décodeur rapide ajouté le 27/12/2026** (`lfcomp/natif/`, Rust) : 0,6 s pour la commande complète, contre 4,7 s avec
+  l'ancien (médianes de 3 essais, kodim05). Même format, mêmes données lues. L'image diffère de l'ancien décodeur
+  de 0 à 18 valeurs sur 1,2 million, toujours de 1. Les 96 fichiers Kodak gardent le même PSNR. AVIF reste plus rapide.
 - Taille = octets du vrai fichier. L'image est décodée par un autre programme.
 - Le décodeur contient 614 170 poids (1,14 Mo) et une petite table (35 Ko). Ils ne sont pas comptés dans les fichiers.
 - Ces réseaux sont appris sur 585 photos CLIC. Kodak n'a servi ni à l'apprentissage ni aux réglages.
@@ -51,7 +61,7 @@ AVIF garde l'avantage sur les textures fines et allongées, comme le bois.
 ## Vérifications
 
 - Les 96 tailles du tableau sont celles des fichiers. 6 fichiers décodés de nouveau donnent le même PSNR.
-- Les 12 tests passent.
+- Les 43 tests passent, dont 600 fichiers abîmés ouverts sans plantage.
 - Sur 4 photos CLIC jamais vues, la v2.1 est 5,0 % plus petite que la v2 en PSNR, et 0,3 % en MS-SSIM.
 
 ## Ce qui a fait progresser la v2.1
@@ -59,22 +69,27 @@ AVIF garde l'avantage sur les textures fines et allongées, comme le bois.
 - Un apprentissage plus long du même réseau, avec beaucoup plus d'extraits de photos : presque tout le gain.
 - Un mélange adaptatif de prédicteurs pour écrire les données : -1,0 %, image identique.
 
+Sans effet, mesuré après la v2.1 : partir d'un λ plus faible, ou faire 4000 itérations, sur les petits fichiers (3 photos).
+Trop coûteux : 300 itérations au lieu de 1000 donnent des fichiers environ 1,6 % plus gros ; 500 itérations, environ 0,7 %.
+
 Sans effet : réparer le réseau d'analyse, optimiser les arrondis symbole par symbole, un filtre après décodage.
 Un réseau plus grand donnait peu après un apprentissage court.
 
 ## Limites
 
 - L'apprentissage et le réglage ne minimisent que l'erreur quadratique (PSNR). Cela explique sans doute l'égalité en MS-SSIM.
-- Le décodage sur un autre PC n'est pas testé. Les données sont lues en calcul entier, mais la synthèse finale
-  utilise des nombres flottants : quelques valeurs peuvent changer de 1.
+- Le décodage sur un autre PC n'est pas testé. Le décodeur rapide donne la même image quel que soit le nombre de fils,
+  et cela devrait rester vrai sur un autre PC. Il demande Windows et AVX2. Ailleurs, l'ancien décodeur prend le relais.
 - `f(x, y)` décode toute l'image au chargement, puis lit la couleur au point demandé.
 - Les fichiers de la v1 ne se lisent qu'avec le code de `archive_v1/`.
 
 ## Pistes
 
-1. Ajouter un terme MS-SSIM au coût, pour l'encodage et pour l'apprentissage.
-2. Des données par blocs ou des filtres allongés, pour les textures où AVIF gagne.
-3. La quantification en treillis : environ -3 % en simulation seulement, sur la v1.
+Le plan détaillé de la v3 est dans `recherche/v3_pistes/PLAN.md`. En résumé :
+
+1. Mesurer avec plusieurs mesures proches de l'œil, puis ajouter un « mode œil » à l'encodeur.
+2. Réapprendre plus longtemps, avec la très haute qualité, et essayer plusieurs décodeurs spécialisés.
+3. Des données par blocs avec de grands filtres, si l'étape 2 ne suffit pas pour les textures denses à bas débit.
 
 Résultats bruts : `bench/results/`. Recherche : `recherche/NOTES.md`.
 Anciens bilans : `archive_v1/BILAN_v1.md` et `archive_v2/BILAN_v2.md`.

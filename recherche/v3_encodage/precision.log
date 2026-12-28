@@ -1,0 +1,8 @@
+prec_origine|t00|13|300|0 lnJ 3.0893 psnr 30.3749 bpp 0.1344 groupes 0.0000 t 20.4236 depart 3.4648 prep 1.2066 77C
+prec_bf16|t00|13|300|1 lnJ 3.0874 psnr 30.3656 bpp 0.1338 groupes 0.0000 t 16.8592 depart 3.4648 prep 3.2033 78C
+prec_f32|t00|13|300|1 lnJ 3.0905 psnr 30.3676 bpp 0.1345 groupes 0.0000 t 16.8432 depart 3.4648 prep 0.6629 80C
+prec_origine|t00|13|300|1 lnJ 3.0882 psnr 30.3738 bpp 0.1341 groupes 0.0000 t 19.4772 depart 3.4648 prep 0.3609 82C
+prec_bf16|t00|13|300|2 lnJ 3.0869 psnr 30.3814 bpp 0.1340 groupes 0.0000 t 13.7773 depart 3.4648 prep 0.2528 81C
+prec_f32|t00|13|300|2 lnJ 3.0871 psnr 30.3916 bpp 0.1343 groupes 0.0000 t 15.8651 depart 3.4648 prep 0.2451 81C
+prec_origine|t00|13|300|2 lnJ 3.0892 psnr 30.3561 bpp 0.1340 groupes 0.0000 t 19.1114 depart 3.4648 prep 0.2553 83C
+prec_bf16|t00|0|300|0 lnJ 1.8031 psnr 36.3507 bpp 0.3751 groupes 15.0000 t 14.5901 depart 2.3376 prep 0.3821 83C

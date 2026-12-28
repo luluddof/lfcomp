@@ -27,8 +27,11 @@ Taille de LFComp v2.1 à qualité égale, sur les 24 images Kodak. Un nombre né
 
 - L'avance sur AVIF 10 bits est petite, et la moitié vient de l'en-tête AVIF. LFComp gagne sur 18 images sur 24,
   ou 14 sur 24 sans cet en-tête.
+- AVIF est aussi réglé pour le PSNR dans ce tableau. Contre AVIF réglé pour l'œil (`tune=iq`, 6 images), LFComp est
+  8,7 % plus gros en MS-SSIM, mais plus petit avec deux autres mesures. L'avis de l'œil n'est donc pas tranché.
 - LFComp est réglé pour le PSNR. JPEG XL vise la qualité vue par l'œil : regardez plutôt la colonne MS-SSIM pour lui.
-- **LFComp est lent** : environ 2 min 30 pour créer un fichier sur une RTX 4060 portable, et 7 s pour l'ouvrir.
+- **LFComp est lent** : environ 1 min 20 pour créer un fichier sur une RTX 4060 portable, sans compter les pauses si la
+  carte chauffe. L'ouvrir prend environ 0,6 s avec le décodeur rapide (Windows, processeur avec AVX2), et 5 s sans lui.
 - Le décodeur contient un réseau de 1,1 Mo, installé une fois. Il n'est pas compté dans la taille des fichiers.
 - VVC et les codecs neuronaux récents ne sont pas mesurés ici.
 
@@ -56,13 +59,15 @@ Pour utiliser la carte graphique, installez d'abord la version CUDA de PyTorch :
 ```
 
 - `--lam` règle la qualité : `3e-4` donne une belle image, `1e-2` donne un petit fichier.
+- `encode --lent` utilise l'ancien encodeur, environ deux fois plus lent. Il sert si le calcul rapide échoue.
 - `at` appelle la fonction en un point (x, y) et donne sa couleur.
+- `decode --python` force le décodeur d'origine. Il est plus lent et n'est pas protégé contre les fichiers piégés.
 
 En Python, le fichier devient une vraie fonction :
 
 ```python
-from lfcomp import codec
-f = codec.load("photo.lfc")
+from lfcomp import fonction
+f = fonction.load("photo.lfc")
 f(100, 200)      # couleur RGB au point x = 100, y = 200
 ```
 
@@ -80,6 +85,7 @@ L'idée vient des codecs « surajustés », comme COOL-CHIC et C3. LFComp y ajou
 | Dossier | Contenu |
 |---|---|
 | `lfcomp/` | le codec, l'apprentissage et les réseaux appris (`priors/`) |
+| `lfcomp/natif/` | le décodeur rapide en Rust : code source et DLL pour Windows |
 | `bench/` | les programmes de mesure et les résultats bruts |
 | `tests/` | les tests : `python -m pytest tests` |
 | `recherche/` | les essais et les notes, avec ce qui n'a pas marché |

@@ -1,0 +1,20 @@
+1 1 20 16 s
+1 9 32 20 s
+9 1 28 24 s
+7 5 28 28 s
+2 2 20 30 s
+3 200 128 36 s
+200 3 232 43 s
+33 65 168 51 s
+65 33 88 55 s
+127 129 1388 81 s
+64 64 228 91 s
+bruit_fin 9201 amax 500 0xc7
+bruit_moyen 5082 amax 38 0xc7
+fin 5450 amax 2031 0xc7
+grossier 48 amax 2 0xc6
+0\kodim01_0.0003.lfc 0xc6 d 1
+00\kodim04_0.001.lfc 0xc6 d 1
+00\kodim07_0.003.lfc 0xc6 d 1
+000\kodim10_0.01.lfc 0xc6 d 1
+FINI 118.6760094165802

@@ -4,6 +4,7 @@ import math
 import os
 import struct
 import time
+import warnings
 
 import numpy as np
 import torch
@@ -11,6 +12,8 @@ import torch
 from . import entropy as E
 from . import mixing
 from . import model as M
+from . import rapide as R
+from .fonction import ImageFunction, decode, load  # noqa: F401  (interface publique)
 
 HERE = os.path.dirname(__file__)
 MAGIC = 0xC6                    # version 2 : loi de Laplace seule
@@ -101,8 +104,11 @@ def _cos(a, b, t):
 
 
 class Trainer:
-    def __init__(self, img, lam, pid=PID, net=None, device=None, seed=0, **hp):
-        """net : reseau d'analyse (sinon celui livre avec l'encodeur)."""
+    pause = None                # appelee toutes les 5 iterations avec leur duree : protection contre la chaleur
+
+    def __init__(self, img, lam, pid=PID, net=None, device=None, seed=0, rapide=True, pause=None, **hp):
+        """net : reseau d'analyse (sinon celui livre avec l'encodeur). rapide=False : ancien calcul."""
+        self.rapide, self.pause = rapide, pause or self.pause
         torch.backends.cudnn.benchmark = True
         torch.manual_seed(seed)
         self.dev = device or ("cuda" if torch.cuda.is_available() else "cpu")
@@ -152,7 +158,36 @@ class Trainer:
         print(f"{name} psnr {-10 * math.log10(m.item()):.3f} bpp {b.item() / self.npx:.4f} "
               f"lnJ {math.log(1e4 * J.item()):.4f} {time.time() - t0:.0f}s", flush=True)
 
+    def souffle(self, i):
+        if self.pause and i % 5 == 4:
+            if self.dev == "cuda":
+                torch.cuda.synchronize()
+            self.pause(max(0.0, time.monotonic() - self.debut))      # l'horloge de Windows peut reculer
+            self.debut = time.monotonic()
+
     def fit(self, iters, log=0):
+        """Regle les latents (et les ecarts de poids). Avec CUDA, le calcul passe par rapide.regle."""
+        self.debut = time.monotonic()
+        if self.rapide and self.dev == "cuda" and iters >= R.MIN_ITERS:
+            z, alea = self.z, (torch.get_rng_state(), torch.cuda.get_rng_state())
+            try:
+                return R.regle(self, iters, log)
+            except RuntimeError as e:       # memoire trop petite, graphe refuse : ancien calcul
+                erreur = str(e).split("\n")[0]
+            try:
+                torch.zeros(1, device="cuda").add_(1).item()
+                torch.cuda.empty_cache()
+            except RuntimeError:            # rare : torch ne sort pas d'une capture invalidee par CUDA
+                raise RuntimeError("carte inutilisable apres une capture ratee : relancer avec rapide=False "
+                                   f"(option --lent) dans un nouveau processus. Cause : {erreur}") from None
+            warnings.warn(f"reglage rapide impossible, ancien calcul : {erreur}")
+            self.z, self.th = z, {k: v.clone() for k, v in self.base.items()}
+            torch.set_rng_state(alea[0])
+            torch.cuda.set_rng_state(alea[1])
+        return self._fit(iters, log)
+
+    def _fit(self, iters, log=0):
+        """Ancien calcul : sans graphe CUDA, sur toute machine."""
         hp, t0 = self.hp, time.time()
         if log:
             self.report("analyse", self.ys(), t0)
@@ -176,6 +211,7 @@ class Trainer:
             torch.log(L + self.net_penalty() if P else L).backward()
             opt.step()
             opt.zero_grad(set_to_none=True)
+            self.souffle(i)
             if log and (i + 1) % log == 0:
                 self.report(f"{i + 1:6d} ", self.ys(), t0)
         self.y = [torch.round(y).detach() for y in self.ys()]
@@ -201,6 +237,8 @@ class Trainer:
     @torch.no_grad()
     def quantize(self):
         """Pour chaque groupe reglable : garder le poids commun, ou coder un ecart au pas 2^-q."""
+        if self.rapide:
+            return R.quantize(self)
         cur, plan = dict(self.base), {}
         if self.hp["tune"]:
             cur.update({k: self.th[k].detach().clone() for k in self.tun})
@@ -237,9 +275,10 @@ class Trainer:
         amax = max(1, max(int(np.abs(a).max()) for a in lat))
         S, F, per = [], [], {}
         S2, F2, mod = [], [], mixing.Modele() if mix else None
+        grille = R.grille if self.rapide else E.model_grid
 
         def coder(k, c, base, net):
-            s, f, m, si = E.model_grid(lat[k][c], base, E.CAUSAL, *net, k, amax, E.INV_SCALE, E.EXPNEG)
+            s, f, m, si = grille(lat[k][c], base, E.CAUSAL, *net, k, amax, E.INV_SCALE, E.EXPNEG)
             S.append(s.ravel())
             F.append(f.ravel())
             per[k, c] = float((E.PROB_BITS - np.log2(F[-1])).sum() / 8)
@@ -311,7 +350,7 @@ class BitReader:
 # --- interface publique ------------------------------------------------------------------
 
 def encode(img, lam=1e-3, iters=1000, pid=PID, log=0, mix=True, **hp):
-    """Image uint8 (H,W,3) -> octets du fichier .lfc."""
+    """Image uint8 (H,W,3) -> octets du fichier .lfc. rapide=False : ancien encodeur, plus lent."""
     return Trainer(img, lam, pid, **hp).fit(iters, log=log).encode(mix)
 
 
@@ -361,34 +400,9 @@ def recode(data):
     return bytes([MAGIC_MIX]) + head[1:] + E.encode_stream(groups, NET_AMAX, np.concatenate(S), np.concatenate(F))
 
 
-def decode(data):
-    """Octets du fichier .lfc -> image uint8 (H,W,3). CPU seulement."""
+def decode_python(data):
+    """Decodeur d'origine (torch, numba, CPU). Il n'est pas protege contre les fichiers pieges."""
     cfg, th, ys, mus, lss, li = parse(data)
     with torch.no_grad():
         y = M.synth(th, cfg, ys, mus, lss, torch.tensor([li]))
     return (y[0].permute(1, 2, 0) * 255).round().clamp(0, 255).byte().numpy()
-
-
-class ImageFunction:
-    """Le fichier vu comme une fonction : f(x, y) -> (r, v, b), x et y en pixels."""
-
-    def __init__(self, data):
-        self.image = decode(data)
-        self.height, self.width = self.image.shape[:2]
-        self._f = self.image.astype(np.float32)
-
-    def __call__(self, x, y):
-        """x et y en pixels, nombres ou tableaux. Interpolation bilineaire."""
-        x = np.clip(np.asarray(x, np.float32), 0, self.width - 1)
-        y = np.clip(np.asarray(y, np.float32), 0, self.height - 1)
-        x0, y0 = np.floor(x).astype(int), np.floor(y).astype(int)
-        x1, y1 = np.minimum(x0 + 1, self.width - 1), np.minimum(y0 + 1, self.height - 1)
-        fx, fy = (x - x0)[..., None], (y - y0)[..., None]
-        f = self._f
-        return (f[y0, x0] * (1 - fx) + f[y0, x1] * fx) * (1 - fy) + \
-               (f[y1, x0] * (1 - fx) + f[y1, x1] * fx) * fy
-
-
-def load(path):
-    with open(path, "rb") as fh:
-        return ImageFunction(fh.read())

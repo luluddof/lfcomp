@@ -1,0 +1,12 @@
+bas_a|t04|13|1000|0 lnJ 3.6397 psnr 27.3928 bpp 0.2087 groupes 0.0000 t 56.5186 depart 3.9177 prep 2.8034 75C max 87 pause 205s
+bas_b|t04|13|1000|0 lnJ 3.6448 psnr 27.5038 bpp 0.2155 groupes 0.0000 t 57.6416 depart 3.9344 prep 0.9749 75C max 87 pause 488s
+bas_b2|t04|13|500|0 lnJ 3.6430 psnr 27.4307 bpp 0.2117 groupes 0.0000 t 24.9464 depart 3.8596 prep 0.1953 80C max 87 pause 663s
+bas_c|t04|13|4000|0 lnJ 3.6388 psnr 27.3334 bpp 0.2057 groupes 0.0000 t 190.9985 depart 3.9177 prep 0.1690 78C max 87 pause 1198s
+bas_a|t06|13|1000|0 lnJ 3.7712 psnr 27.0660 bpp 0.2500 groupes 0.0000 t 49.7921 depart 4.0875 prep 0.1724 74C max 87 pause 1369s
+bas_b|t06|13|1000|0 lnJ 3.7764 psnr 27.1609 bpp 0.2568 groupes 0.0000 t 52.3067 depart 4.0965 prep 0.1955 75C max 87 pause 1624s
+bas_b2|t06|13|500|0 lnJ 3.7725 psnr 27.1240 bpp 0.2533 groupes 0.0000 t 29.1759 depart 4.0342 prep 0.3679 79C max 87 pause 2111s
+bas_c|t06|13|4000|0 lnJ 3.7689 psnr 27.0039 bpp 0.2460 groupes 0.0000 t 228.4775 depart 4.0875 prep 0.2782 75C max 87 pause 3729s
+bas_a|t07|13|1000|0 lnJ 3.2696 psnr 26.5395 bpp 0.0433 groupes 0.0000 t 57.9370 depart 3.3968 prep 0.1811 75C max 87 pause 4033s
+bas_b|t07|13|1000|0 lnJ 3.2748 psnr 26.5819 bpp 0.0470 groupes 0.0000 t 56.8131 depart 3.3957 prep 0.2245 78C max 87 pause 4378s
+bas_b2|t07|13|500|0 lnJ 3.2691 psnr 26.5445 bpp 0.0434 groupes 0.0000 t 28.1486 depart 3.3588 prep 0.3472 77C max 87 pause 4659s
+bas_c|t07|13|4000|0 lnJ 3.2717 psnr 26.5226 bpp 0.0429 groupes 0.0000 t 229.5180 depart 3.3968 prep 0.1836 77C max 88 pause 6293s

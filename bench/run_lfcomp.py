@@ -26,13 +26,7 @@ from lfcomp.train_prior import Guard  # noqa: E402
 
 def protect():
     """Pauses quand la carte graphique chauffe ou quand le PC est sur batterie. Ne change pas les fichiers."""
-    guard, loss, last = Guard(), codec.Trainer.loss, [time.monotonic()]
-
-    def f(self, *a, **k):
-        guard(min(0.5, time.monotonic() - last[0]))
-        last[0] = time.monotonic()
-        return loss(self, *a, **k)
-    codec.Trainer.loss = f
+    codec.Trainer.pause = Guard()
 
 
 def parse_images(s):

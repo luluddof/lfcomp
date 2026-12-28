@@ -1,0 +1,2 @@
+['kodim01', 'avif_psnr', 48, 12981, 0.26409912109375, 26.96705634870705, 0.9396640284104807, 66.976378, 33.1824, 36.648175] 53 s
+ERREUR ('kodim01', 'psnr', 29) lulo\\i.yuv', '-frames:v', '1', '-c:v', 'libaom-av1', '-still-picture', '1', '-cpu-used', '0', '-crf', '29', '-b:v', '0', '-threads', '1', '-row-mt', '0', '-color_range', 'pc', '-colorspace', 'smpte170m', '-color_primaries', 'bt709', '-color_trc', 'iec61966-2-1', '-aom-params', 'tune=psnr:sb-size=64', '-f', 'avif', '.\\AppData\\Local\\Temp\\tmpay7zlulo\\x.avif'], 299.99999719999323)

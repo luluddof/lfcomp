@@ -1,0 +1,9 @@
+charge 0 lambda  0 rien  | ancien  132.7 ms (95-205) processeur 59 % carte 2380 MHz | nouveau  75.1 ms (66-93) processeur 70 % carte 2380 MHz | rapport 1.77
+charge 0 lambda  0 sync  | ancien  127.8 ms (94-146) processeur 65 % carte 2270 MHz | nouveau  69.0 ms (68-71) processeur 86 % carte 2370 MHz | rapport 1.85
+charge 0 lambda  0 pause | ancien  153.1 ms (143-162) processeur 82 % carte 2430 MHz | nouveau  65.6 ms (64-67) processeur 81 % carte 2365 MHz | rapport 2.33
+charge 0 lambda 13 rien  | ancien  139.6 ms (123-149) processeur 82 % carte 2400 MHz | nouveau  58.0 ms (58-59) processeur 80 % carte 2015 MHz | rapport 2.41
+charge 0 lambda 13 sync  | ancien  133.5 ms (123-140) processeur 76 % carte 2345 MHz | nouveau  60.1 ms (59-61) processeur 90 % carte 2050 MHz | rapport 2.22
+charge 0 lambda 13 pause | ancien  150.4 ms (115-188) processeur 80 % carte 2280 MHz | nouveau  67.4 ms (56-90) processeur 78 % carte 2495 MHz | rapport 2.23
+charge 1 lambda  0 rien  | ancien  189.8 ms (189-191) processeur 100 % carte 2498 MHz | nouveau  93.6 ms (85-102) processeur 100 % carte 2422 MHz | rapport 2.03
+charge 1 lambda 13 rien  | ancien  185.4 ms (181-190) processeur 100 % carte 2055 MHz | nouveau  62.4 ms (59-66) processeur 100 % carte 2108 MHz | rapport 2.97
+max 90 C

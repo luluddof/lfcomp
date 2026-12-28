@@ -1,0 +1,12 @@
+t00 0 1000 original lnJ 1.7623 psnr 36.269 bpp 0.3465 sans ecarts 1.9208 groupes 17 temps 207.9 depl 0.2096 
+t00 0 1000 rapide lnJ 1.7649 psnr 36.283 bpp 0.3488 sans ecarts 1.9128 groupes 16 temps 57.1 depl 0.2133 
+t00 13 1000 original lnJ 3.0728 psnr 30.321 bpp 0.1294 sans ecarts 3.0728 groupes 0 temps 239.3 depl 0.0000 
+t00 13 1000 rapide lnJ 3.0761 psnr 30.305 bpp 0.1298 sans ecarts 3.0761 groupes 0 temps 51.4 depl 0.0000 
+t03 0 1000 original lnJ 1.7208 psnr 35.322 bpp 0.2653 sans ecarts 1.7802 groupes 14 temps 207.0 depl 0.2033 
+t03 0 1000 rapide lnJ 1.7208 psnr 35.316 bpp 0.2649 sans ecarts 1.7754 groupes 14 temps 51.8 depl 0.2071 
+t03 13 1000 original lnJ 2.7109 psnr 30.140 bpp 0.0563 sans ecarts 2.7109 groupes 0 temps 139.6 depl 0.0000 
+t03 13 1000 rapide lnJ 2.7120 psnr 30.123 bpp 0.0561 sans ecarts 2.7120 groupes 0 temps 50.9 depl 0.0000 
+t05 0 1000 original lnJ 1.3858 psnr 36.228 bpp 0.1614 sans ecarts 1.4393 groupes 12 temps 175.1 depl 0.1511 
+t05 0 1000 rapide lnJ 1.3871 psnr 36.226 bpp 0.1618 sans ecarts 1.4473 groupes 12 temps 48.2 depl 0.1561 
+t05 13 1000 original lnJ 2.3662 psnr 32.216 bpp 0.0489 sans ecarts 2.3662 groupes 0 temps 138.8 depl 0.0000 
+t05 13 1000 rapide lnJ 2.3703 psnr 32.176 bpp 0.0488 sans ecarts 2.3703 groupes 0 temps 45.7 depl 0.0000 

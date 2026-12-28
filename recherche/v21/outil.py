@@ -10,11 +10,7 @@ if os.name == "nt":
     k = ctypes.windll.kernel32; k.GetCurrentProcess.restype = ctypes.c_void_p
     k.SetPriorityClass(ctypes.c_void_p(k.GetCurrentProcess()), 0x20)      # normale
 torch.set_num_threads(4)
-_g, _loss, _last = Guard(), C.Trainer.loss, [time.time()]
-def _f(self, *a, **k):
-    _g(min(.5, time.time() - _last[0])); _last[0] = time.time()
-    return _loss(self, *a, **k)
-C.Trainer.loss = _f
+C.Trainer.pause = Guard()
 def image(n): return np.array(Image.open(f"data/clic_dev/{n}.png").convert("RGB"))
 def cout(tr):
     """lnJ avec les vrais octets et la distorsion de l'encodeur (flottants, sans arrondi 8 bits)."""

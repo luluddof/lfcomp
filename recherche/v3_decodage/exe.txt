@@ -1,0 +1,2 @@
+choix lfc_vnni
+programme seul : 64 fichiers, ecarts 0 | 1200 fichiers abimes, codes : {5: 551, 1: 496, 2: 86, 3: 56, 0: 7, 4: 4}

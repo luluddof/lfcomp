@@ -13,3 +13,7 @@ cache/
 *.lf21
 recherche/v21_diagnostic/*.png
 bench/results/lfc/
+# Binaires des essais (le decodeur livre est dans lfcomp/natif/)
+recherche/**/*.dll
+recherche/**/*.exe
+recherche/**/*.bin

@@ -1,0 +1,6 @@
+coeurs, fils, DLL, modes flottants : 280 decodages de 56 fichiers ; images differentes : 0
+reference numpy sans FMA : 30 fichiers, 253062 valeurs, ecarts 0
+kodim05_0.0003 torch entre fils : {'1-2': 3, '1-4': 2, '1-6': 0} | natif contre torch : {1: 12, 2: 11, 4: 12, 6: 12}
+kodim19_0.001 torch entre fils : {'1-2': 4, '1-4': 1, '1-6': 0} | natif contre torch : {1: 9, 2: 9, 4: 8, 6: 9}
+kodim01_0.01 torch entre fils : {'1-2': 9, '1-4': 7, '1-6': 0} | natif contre torch : {1: 18, 2: 13, 4: 19, 6: 18}
+FINI

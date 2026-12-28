@@ -1,0 +1,3 @@
+t00 0 groupes 2 2 octets 455 455 identiques True format 0xc7 decode egal True psnr decode 35.87
+t05 6 groupes 0 0 octets 216 216 identiques True format 0xc6 decode egal True psnr decode 33.16
+t03 13 groupes 0 0 octets 444 444 identiques True format 0xc7 decode egal True psnr decode 22.84

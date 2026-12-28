@@ -1,0 +1,6 @@
+t00 0 plans egaux True True J egal True poids egaux True NaN False groupes 15 temps 7.80 1.31 6.07 1.30 fit 200 it 16.1 s 75C max 75
+t00 6 plans egaux True True J egal True poids egaux True NaN False groupes 14 temps 6.85 1.63 6.01 1.36 fit 200 it 20.8 s 79C max 79
+t03 0 plans egaux True True J egal True poids egaux True NaN False groupes 11 temps 5.40 1.37 5.39 1.04 fit 200 it 119.9 s 75C max 87
+t03 6 plans egaux True True J egal True poids egaux True NaN False groupes 7 temps 15.38 3.69 19.60 3.98 fit 200 it 119.4 s 75C max 87
+t05 0 plans egaux True True J egal True poids egaux True NaN False groupes 9 temps 4.16 0.94 7.03 1.45 fit 200 it 552.7 s 75C max 88
+t05 6 plans egaux True True J egal True poids egaux True NaN False groupes 10 temps 3.54 0.90 3.15 0.96 fit 200 it 32.3 s 74C max 85

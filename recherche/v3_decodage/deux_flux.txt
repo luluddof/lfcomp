@@ -1,0 +1,34 @@
+kodim05_0.0003   71042 -> 71050 o (+0.01 %) decodages identiques 5/5
+kodim05_0.001    41741 -> 41757 o (+0.04 %) decodages identiques 5/5
+kodim13_0.0003   104049 -> 104009 o (-0.04 %) decodages identiques 5/5
+kodim19_0.001    20591 -> 20607 o (+0.08 %) decodages identiques 5/5
+kodim03_0.003    6314 -> 6322 o (+0.13 %) decodages identiques 5/5
+kodim08_0.003    26966 -> 26974 o (+0.03 %) decodages identiques 5/5
+kodim20_0.01     3368 -> 3380 o (+0.36 %) decodages identiques 5/5
+kodim01_0.01     7892 -> 7904 o (+0.15 %) decodages identiques 5/5
+kodim09_0.0003   23917 -> 23909 o (-0.03 %) decodages identiques 5/5
+kodim04_0.01     3196 -> 3208 o (+0.38 %) decodages identiques 5/5
+moyenne +0.11 %
+4 fils kodim05_0.0003   1 flux  540 [ 477- 654]  2 flux  532 [ 477- 718] ms  gain x1.00
+4 fils kodim05_0.001    1 flux  451 [ 426- 488]  2 flux  465 [ 450- 569] ms  gain x0.94
+4 fils kodim13_0.0003   1 flux  562 [ 529- 598]  2 flux  549 [ 507- 644] ms  gain x1.02
+4 fils kodim19_0.001    1 flux  427 [ 372- 484]  2 flux  446 [ 406- 475] ms  gain x0.97
+4 fils kodim03_0.003    1 flux  402 [ 370- 429]  2 flux  431 [ 411- 450] ms  gain x0.93
+4 fils kodim08_0.003    1 flux  430 [ 409- 483]  2 flux  464 [ 431- 500] ms  gain x0.93
+4 fils kodim20_0.01     1 flux  392 [ 361- 404]  2 flux  429 [ 411- 466] ms  gain x0.90
+4 fils kodim01_0.01     1 flux  416 [ 381- 516]  2 flux  445 [ 437- 544] ms  gain x0.94
+4 fils kodim09_0.0003   1 flux  436 [ 416- 551]  2 flux  472 [ 439- 513] ms  gain x0.92
+4 fils kodim04_0.01     1 flux  388 [ 374- 433]  2 flux  434 [ 410- 454] ms  gain x0.90
+4 fils, gain median x0.94
+6 fils kodim05_0.0003   1 flux  520 [ 476- 626]  2 flux  433 [ 398- 482] ms  gain x1.23
+6 fils kodim05_0.001    1 flux  405 [ 399- 453]  2 flux  413 [ 377- 487] ms  gain x1.03
+6 fils kodim13_0.0003   1 flux  535 [ 504- 594]  2 flux  442 [ 394- 527] ms  gain x1.16
+6 fils kodim19_0.001    1 flux  388 [ 343- 401]  2 flux  358 [ 332- 407] ms  gain x1.08
+6 fils kodim03_0.003    1 flux  371 [ 329- 405]  2 flux  345 [ 329- 393] ms  gain x1.03
+6 fils kodim08_0.003    1 flux  409 [ 375- 471]  2 flux  357 [ 342- 419] ms  gain x1.10
+6 fils kodim20_0.01     1 flux  362 [ 344- 488]  2 flux  378 [ 326- 415] ms  gain x1.01
+6 fils kodim01_0.01     1 flux  368 [ 343- 489]  2 flux  361 [ 328- 462] ms  gain x1.06
+6 fils kodim09_0.0003   1 flux  413 [ 399- 431]  2 flux  370 [ 351- 400] ms  gain x1.11
+6 fils kodim04_0.01     1 flux  361 [ 322- 399]  2 flux  328 [ 315- 382] ms  gain x1.13
+6 fils, gain median x1.09
+FINI
