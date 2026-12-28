@@ -59,6 +59,8 @@ Pour utiliser la carte graphique, installez d'abord la version CUDA de PyTorch :
 ```
 
 - `--lam` règle la qualité : `3e-4` donne une belle image, `1e-2` donne un petit fichier.
+- `encode --oeil` règle l'image pour l'œil. Sur 8 photos, les fichiers sont environ 10 % plus petits à MS-SSIM égal
+  (la mesure qui sert au réglage), 4 % à VMAF-neg égal, et le PSNR ne change presque pas. Le format reste le même. L'image doit faire au moins 176 points de côté.
 - `encode --lent` utilise l'ancien encodeur, environ deux fois plus lent. Il sert si le calcul rapide échoue.
 - `at` appelle la fonction en un point (x, y) et donne sa couleur.
 - `decode --python` force le décodeur d'origine. Il est plus lent et n'est pas protégé contre les fichiers piégés.

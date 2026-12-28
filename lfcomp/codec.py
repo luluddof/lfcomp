@@ -12,6 +12,7 @@ import torch
 from . import entropy as E
 from . import mixing
 from . import model as M
+from . import oeil
 from . import rapide as R
 from .fonction import ImageFunction, decode, load  # noqa: F401  (interface publique)
 
@@ -108,12 +109,13 @@ class Trainer:
 
     def __init__(self, img, lam, pid=PID, net=None, device=None, seed=0, rapide=True, pause=None, **hp):
         """net : reseau d'analyse (sinon celui livre avec l'encodeur). rapide=False : ancien calcul."""
+        self.cout = None            # mode oeil : voir oeil.py
         self.rapide, self.pause = rapide, pause or self.pause
         torch.backends.cudnn.benchmark = True
         torch.manual_seed(seed)
         self.dev = device or ("cuda" if torch.cuda.is_available() else "cpu")
         self.hp = dict(lr_lat=0.05, lr_net=5e-4, lr_end=0.02, T0=0.25, T1=0.08, s0=0.22, s1=0.15,
-                       lev=1.5, hard=0.1, tune=None, pen=1.0)
+                       lev=1.5, hard=0.1, tune=None, pen=1.0, oeil=0.0)
         self.hp.update(hp)
         self.pid = pid
         self.cfg, th = load_prior(pid)
@@ -136,16 +138,27 @@ class Trainer:
             y1 = [p / (M.step(self.lam) * 2.0 ** -k) for k, p in enumerate(M.pyramid(self.x, self.cfg))]
             if self.loss([torch.round(y) for y in y1])[0] < self.loss([torch.round(y) for y in y0])[0]:
                 y0 = y1
+            if self.hp["oeil"]:
+                if min(self.h, self.w) < oeil.COTE_MIN:
+                    warnings.warn(f"mode oeil ignore : un cote fait moins de {oeil.COTE_MIN} points")
+                else:
+                    self.cout = oeil.Cout(self.x, self.hp["oeil"])
+                    self.cout.equilibre(M.forward(self.th, self.cfg, *[[torch.round(y) for y in y0]] * 2, self.l)[0])
         self.z = [(y.float() / self.hp["lev"] ** k).detach().requires_grad_() for k, y in enumerate(y0)]
 
     def ys(self):
         return [z * self.hp["lev"] ** k for k, z in enumerate(self.z)]
 
+    def distorsion(self, im):
+        im = im.float()
+        return self.cout(im) if self.cout else (im - self.x).square().mean()
+
     def loss(self, ys, th=None):
         with torch.autocast(self.dev, torch.bfloat16):
             im, bits = M.forward(th or self.th, self.cfg, ys, ys, self.l)
         mse = (im.float() - self.x).square().mean()
-        return mse + self.lam * bits.sum() / self.npx, mse.detach(), bits.detach().sum()
+        return (self.distorsion(im) if self.cout else mse) + self.lam * bits.sum() / self.npx, \
+            mse.detach(), bits.detach().sum()
 
     def net_penalty(self):
         """Cout approche (bits) des ecarts aux poids communs."""

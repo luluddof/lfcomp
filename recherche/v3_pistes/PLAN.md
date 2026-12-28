@@ -8,6 +8,10 @@ Les gains annoncés sont des **estimations** (voir `compression.md` et `qualite.
 - Ouverture : 4,7 s -> 0,6 s (`lfcomp/natif/`).
 - Création : environ 2 fois plus rapide, sans perte visible (`lfcomp/rapide.py`).
 
+- Étape 1 : `bench/oeil.py` donne VMAF-neg et XPSNR, et crée les références AVIF `tune=iq` et `tune=psnr`.
+- Étape 2 : mode œil (`lfcomp/oeil.py`, `encode --oeil`). Critère atteint avec β = 0,003 : MS-SSIM -9,6 %, VMAF-neg -4,0 %,
+  XPSNR -0,2 %, PSNR +0,6 % sur `t00` à `t07`. Voir `recherche/v3_oeil/RAPPORT.md`.
+
 ## Fermé par la mesure
 
 | Piste | Résultat |
@@ -31,7 +35,7 @@ Les pistes qui changent le décodeur passent donc devant.
 | 5. Très haute qualité | Lambda jusqu'à 3e-6, puis chrominance en pleine résolution | ouvre la plage 40-50 dB | AVIF n'est plus devant à 45 dB |
 | 6. Données par blocs, grands filtres | Une grille 1/8 de 16 canaux ajoutée au décodeur actuel, 3000 pas | 2 à 6 %, risqué | lnJ baisse de plus de 0,01 |
 
-Les étapes 1 et 2 ne demandent pas d'apprentissage. Les étapes 3 à 6 demandent des heures de carte graphique.
+Les étapes 1 et 2 sont faites (28/12/2026). Les étapes 3 à 6 demandent des heures de carte graphique.
 Faire les petits essais 3, 4 et 6 d'abord, puis **un seul** long apprentissage avec ce qui a gagné.
 
 En dernier : treillis (0,5 à 1,5 %, difficile), moindres carrés (décodage plus lent), dictionnaire de motifs.

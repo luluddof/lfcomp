@@ -61,7 +61,7 @@ et sans l'en-tête AVIF, ses fichiers sont 2,5 % plus gros en moyenne, et 25 à 
 ## Vérifications
 
 - Les 96 tailles du tableau sont celles des fichiers. 6 fichiers décodés de nouveau donnent le même PSNR.
-- Les 43 tests passent, dont 600 fichiers abîmés ouverts sans plantage.
+- Les 54 tests passent, dont 600 fichiers abîmés ouverts sans plantage.
 - Sur 4 photos CLIC jamais vues, la v2.1 est 5,0 % plus petite que la v2 en PSNR, et 0,3 % en MS-SSIM.
 
 ## Ce qui a fait progresser la v2.1
@@ -75,6 +75,22 @@ Trop coûteux : 300 itérations au lieu de 1000 donnent des fichiers environ 1,6
 Sans effet : réparer le réseau d'analyse, optimiser les arrondis symbole par symbole, un filtre après décodage.
 Un réseau plus grand donnait peu après un apprentissage court.
 
+## Mode œil (ajouté le 28/12/2026)
+
+`encode --oeil` ajoute une part de MS-SSIM au coût de l'encodeur. Le format et le décodeur ne changent pas.
+Écart de taille à qualité égale contre le mode normal, sur 8 photos CLIC de réglage et 4 λ (négatif = plus petit) :
+
+| Mesure | Écart (erreur type) | Photos gagnées |
+|---|---|---|
+| MS-SSIM (elle sert de coût, elle ne juge donc pas) | -9,6 % (1,3) | 8 / 8 |
+| VMAF-neg | -4,0 % (1,9) | 8 / 8 |
+| XPSNR | -0,2 % (0,5) | 4 / 8 |
+| PSNR | +0,6 % (0,2) | 1 / 8 |
+
+- Le gain en VMAF-neg vient en grande partie d'une photo de ciel étoilé (-17 %). Les autres gagnent 0,6 à 3,7 %.
+- La force 0,003 a été choisie sur 4 de ces photos, puis confirmée sur les 4 autres. Ce mode n'est pas mesuré sur Kodak.
+- Personne n'a comparé les images à l'aveugle. Détails : `recherche/v3_oeil/RAPPORT.md`.
+
 ## Limites
 
 - L'apprentissage et le réglage ne minimisent que l'erreur quadratique (PSNR). Cela explique sans doute l'égalité en MS-SSIM.
@@ -87,7 +103,7 @@ Un réseau plus grand donnait peu après un apprentissage court.
 
 Le plan détaillé de la v3 est dans `recherche/v3_pistes/PLAN.md`. En résumé :
 
-1. Mesurer avec plusieurs mesures proches de l'œil, puis ajouter un « mode œil » à l'encodeur.
+1. Fait : plusieurs mesures proches de l'œil (`bench/oeil.py`) et un « mode œil » dans l'encodeur.
 2. Réapprendre plus longtemps, avec la très haute qualité, et essayer plusieurs décodeurs spécialisés.
 3. Des données par blocs avec de grands filtres, si l'étape 2 ne suffit pas pour les textures denses à bas débit.
 

@@ -197,7 +197,7 @@ class _Pas:
                 ys.append(y[i:i + a.numel()].view(a.shape))
                 i += a.numel()
         im, bits = self.modele({**tr.base, **w}, ys)
-        L = (im - tr.x).square().mean() + tr.lam * bits / tr.npx
+        L = tr.distorsion(im) + tr.lam * bits / tr.npx
         if self.poids:
             L = L + hp["pen"] * tr.lam / tr.npx * torch.log2(1 + (x[nz:] - self.base).abs() * 512).sum()
         g, = torch.autograd.grad(torch.log(L), x)
@@ -369,7 +369,7 @@ class _Etat:
                 d[("out",)] = F.conv2d(lit("x"), th["syn.out"], padding=1).float() / M.AMP
             im = lit("lin") + th["syn.b"].view(1, 3, 1, 1) + lit("out")
         self.der = d
-        return ((im.float() - tr.x).square().mean() + tr.lam * lit("bits").sum() / tr.npx).item()
+        return (tr.distorsion(im) + tr.lam * lit("bits").sum() / tr.npx).item()
 
 
 @torch.no_grad()
